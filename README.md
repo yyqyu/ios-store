@@ -38,14 +38,14 @@ ios-source/
 **SideStore**：Sources 页签 → 右上角 `+` → 粘贴
 
 ```
-https://Gathin23.github.io/ios-source/apps.json
+https://yyqyu.github.io/iOS-store/apps.json
 ```
 
 **LiveContainer**：Sources 页签 → `+` → 同一个地址。
 若版本没有 Sources 入口，用 Safari 打开：
 
 ```
-livecontainer://sources?url=https://Gathin23.github.io/ios-source/apps.json
+livecontainer://sources?url=https://yyqyu.github.io/iOS-store/apps.json
 ```
 
 > 合格判据只有一条：**手机关掉 Wi-Fi 用流量能打开这个地址**。局域网地址、http、自签证书都会让客户端一直转圈。
@@ -79,7 +79,7 @@ GITHUB_TOKEN=xxx python3 scripts/source_tool.py sync
 GITHUB_TOKEN=xxx python3 scripts/source_tool.py sync --force   # 忽略游标强制重查
 
 # 校验线上清单与下载地址
-python3 scripts/source_tool.py verify --base-url https://Gathin23.github.io/ios-source
+python3 scripts/source_tool.py verify --base-url https://yyqyu.github.io/iOS-store
 
 # 用 packages/ 里的本地包生成初始清单（不联网）
 python3 scripts/source_tool.py bootstrap
@@ -131,7 +131,7 @@ python3 scripts/make_assets.py
 
 ## 七、首次发布清单
 
-1. 在 GitHub 新建公开仓库 `ios-source`（不要勾 README/LICENSE 初始化，本地已有内容）；
+1. 在 GitHub 新建公开仓库 `iOS-store`（不要勾 README/LICENSE 初始化，本地已有内容）；
 2. 推送代码后，到仓库 **Settings → Pages**，Source 选 **GitHub Actions**；
    （工作流里带了 `enablement: true`，多数情况下会自动开启）
 3. 手动跑一次 `更新源` 工作流：它会把 `packages/` 的种子包发布成 Release 资产、
