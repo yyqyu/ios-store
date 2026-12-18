@@ -1,0 +1,100 @@
+{
+  "owner": "Gathin23",
+  "repo": "ios-source",
+  "publicBaseUrl": "https://Gathin23.github.io/ios-source",
+  "source": {
+    "name": "我的 iOS 源",
+    "identifier": "com.yyq.iossource",
+    "subtitle": "自建 SideStore / LiveContainer 应用源",
+    "description": "自维护的小型侧载源：LiveContainer、Wraithgram、Opaline、SwiftSSH。\n每日自动检查上游 Release，有新版自动发布并更新清单。",
+    "tintColor": "#0784FC"
+  },
+  "apps": [
+    {
+      "id": "livecontainer",
+      "name": "LiveContainer + SideStore",
+      "bundleIdentifier": "com.kdt.livecontainer",
+      "developerName": "LiveContainer Team",
+      "subtitle": "在 iOS 上运行未上架的 App",
+      "localizedDescription": "LiveContainer + SideStore 合体版，内置 SideStore，可在容器内安装并运行未上架的 iOS 应用，支持 App Group 与 JIT-less。",
+      "category": "utilities",
+      "tintColor": "#0784FC",
+      "icon": "livecontainer.png",
+      "upstream": {
+        "repo": "LiveContainer/LiveContainer",
+        "tag": "nightly",
+        "assetPattern": "^LiveContainer\\+SideStore\\.ipa$"
+      },
+      "appPermissions": {
+        "entitlements": [
+          "application-identifier",
+          "com.apple.security.application-groups",
+          "get-task-allow",
+          "keychain-access-groups",
+          "com.apple.developer.kernel.extended-virtual-addressing",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "com.apple.developer.healthkit.background-delivery",
+          "com.apple.developer.healthkit",
+          "com.apple.developer.healthkit.access"
+        ]
+      }
+    },
+    {
+      "id": "opaline",
+      "name": "Opaline",
+      "bundleIdentifier": "com.verback.YTLite",
+      "developerName": "verback",
+      "subtitle": "轻量、注重隐私的 YouTube 客户端",
+      "localizedDescription": "Opaline 是一款完全用 Swift 编写的轻量 YouTube 客户端，强调隐私与简洁体验，支持后台播放与离线缓存。",
+      "category": "entertainment",
+      "tintColor": "#E0454F",
+      "icon": "opaline.png",
+      "upstream": {
+        "repo": "verback2308/Opaline",
+        "tag": null,
+        "assetPattern": "^Opaline_[0-9].*\\.ipa$"
+      }
+    },
+    {
+      "id": "wraithgram",
+      "name": "Wraithgram",
+      "bundleIdentifier": "com.yyq.wraithgram",
+      "developerName": "Wraithgram",
+      "subtitle": "Telegram iOS 分支，含 App Group 支持",
+      "localizedDescription": "Wraithgram 是 Telegram-iOS 的分支版本，构建时启用了 App Group（group.com.yyq.wraithgram），便于在 LiveContainer 内与主应用共享数据。",
+      "category": "social-networking",
+      "tintColor": "#2AABEE",
+      "icon": "wraithgram.png",
+      "upstream": {
+        "repo": null,
+        "tag": null,
+        "assetPattern": null
+      },
+      "appPermissions": {
+        "entitlements": [
+          "application-identifier",
+          "com.apple.developer.usernotifications.communication",
+          "com.apple.security.application-groups",
+          "get-task-allow",
+          "aps-environment"
+        ]
+      }
+    },
+    {
+      "id": "swiftssh",
+      "name": "SwiftSSH",
+      "bundleIdentifier": "com.example.swiftssh",
+      "developerName": "SwiftSSH",
+      "subtitle": "iOS 原生 SSH 终端客户端",
+      "localizedDescription": "SwiftSSH 是一款 Swift 编写的 iOS SSH 终端客户端，支持多主机、密钥认证与 SFTP 文件浏览。",
+      "category": "utilities",
+      "tintColor": "#3A6FF7",
+      "icon": "swiftssh.png",
+      "upstream": {
+        "repo": null,
+        "tag": null,
+        "assetPattern": null
+      }
+    }
+  ]
+}
