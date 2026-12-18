@@ -56,12 +56,21 @@
       "iconURL": "https://yyqyu.github.io/iOS-store/icons/opaline.png",
       "tintColor": "#E0454F",
       "category": "entertainment",
-      "version": "1.12.0",
-      "versionDate": "2026-12-16T11:58:44Z",
+      "version": "1.13.0",
+      "versionDate": "2026-12-18T08:45:28Z",
       "versionDescription": "Opaline 是一款完全用 Swift 编写的轻量 YouTube 客户端，强调隐私与简洁体验，支持后台播放与离线缓存。",
-      "downloadURL": "https://github.com/yyqyu/iOS-store/releases/download/pkg-opaline-1.12.0-600/Opaline-1.12.0.ipa",
-      "size": 6685919,
+      "downloadURL": "https://github.com/yyqyu/ios-store/releases/download/pkg-opaline-1.13.0-639/Opaline-1.13.0.ipa",
+      "size": 6760457,
       "versions": [
+        {
+          "version": "1.13.0",
+          "buildVersion": "639",
+          "date": "2026-12-18T08:45:28Z",
+          "size": 6760457,
+          "minOSVersion": "12.0",
+          "downloadURL": "https://github.com/yyqyu/ios-store/releases/download/pkg-opaline-1.13.0-639/Opaline-1.13.0.ipa",
+          "localizedDescription": "Opaline 是一款完全用 Swift 编写的轻量 YouTube 客户端，强调隐私与简洁体验，支持后台播放与离线缓存。"
+        },
         {
           "version": "1.12.0",
           "buildVersion": "600",
@@ -138,12 +147,12 @@
   "news": [
     {
       "appID": "com.verback.YTLite",
-      "caption": "Opaline 1.12.0 已发布",
-      "date": "2026-12-16T11:58:44Z",
-      "identifier": "opaline-1.12.0",
+      "caption": "Opaline 1.13.0 已发布",
+      "date": "2026-12-18T08:45:28Z",
+      "identifier": "opaline-1.13.0",
       "tintColor": "#E0454F",
-      "title": "Opaline 1.12.0",
-      "url": "https://github.com/yyqyu/iOS-store/releases/download/pkg-opaline-1.12.0-600/Opaline-1.12.0.ipa"
+      "title": "Opaline 1.13.0",
+      "url": "https://github.com/yyqyu/ios-store/releases/download/pkg-opaline-1.13.0-639/Opaline-1.13.0.ipa"
     },
     {
       "appID": "com.kdt.livecontainer",
