@@ -15,15 +15,15 @@ if ! ssh -o BatchMode=yes -T git@github.com >/dev/null 2>&1; then
 fi
 
 if git remote get-url origin >/dev/null 2>&1; then
-  git remote set-url origin git@github.com:yyqyu/iOS-store.git
+  git remote set-url origin git@github.com:yyqyu/ios-store.git
 else
-  git remote add origin git@github.com:yyqyu/iOS-store.git
+  git remote add origin git@github.com:yyqyu/ios-store.git
 fi
 
 git push -u origin main
-echo "✓ 推送完成：https://github.com/yyqyu/iOS-store"
+echo "✓ 推送完成：https://github.com/yyqyu/ios-store"
 echo
 echo "接下来："
 echo "  1. 仓库 Settings → Pages → Source 选 GitHub Actions（工作流里也带了自动开启）"
 echo "  2. Actions → 手动跑一次「更新源」→ 它会发 Release、部署 Pages、校验地址"
-echo "  3. 手机上加源：https://yyqyu.github.io/iOS-store/apps.json"
+echo "  3. 手机上加源：https://yyqyu.github.io/ios-store/apps.json"
