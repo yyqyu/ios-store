@@ -160,6 +160,18 @@ def pick_asset(release: dict, pattern: str | None) -> dict | None:
     return None
 
 
+def list_assets(token: str, owner: str, repo: str, release_id: int) -> list[dict]:
+    """列出某个 Release 的资产。
+
+    注意：GitHub 的 List release assets 接口返回的是 **JSON 数组**（不是带 assets 键的对象），
+    早期按对象解析会抛 AttributeError，导致同步在上传前就失败。
+    """
+    data = http_get_json(f"{GH_API}/repos/{owner}/{repo}/releases/{release_id}/assets", token)
+    if isinstance(data, dict):      # 兼容个别情况下返回对象的情况
+        data = data.get("assets", [])
+    return data if isinstance(data, list) else []
+
+
 def ensure_release(token: str, owner: str, repo: str, tag: str, name: str, body: str = "") -> dict:
     url = f"{GH_API}/repos/{owner}/{repo}/releases/tags/{urllib.parse.quote(tag)}"
     try:
@@ -179,7 +191,7 @@ def ensure_release(token: str, owner: str, repo: str, tag: str, name: str, body:
 
 def upload_asset(token: str, owner: str, repo: str, release_id: int, filename: str, path: Path) -> str:
     """上传 IPA 作为 Release 资产；同名资产先删后传。返回下载 URL。"""
-    for a in http_get_json(f"{GH_API}/repos/{owner}/{repo}/releases/{release_id}/assets", token).get("assets", []):
+    for a in list_assets(token, owner, repo, release_id):
         if a.get("name") == filename:
             log(f"    删除同名旧资产 {filename}")
             dreq = urllib.request.Request(
@@ -195,8 +207,12 @@ def upload_asset(token: str, owner: str, repo: str, release_id: int, filename: s
         url, data=data, method="POST",
         headers={"Authorization": f"Bearer {token}", "Content-Type": "application/octet-stream", "User-Agent": UA},
     )
-    with urllib.request.urlopen(req, timeout=1800) as resp:
-        return json.loads(resp.read().decode())["browser_download_url"]
+    try:
+        with urllib.request.urlopen(req, timeout=1800) as resp:
+            return json.loads(resp.read().decode())["browser_download_url"]
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "replace")[:400]
+        raise RuntimeError(f"上传 {filename} 失败：HTTP {e.code} {e.reason}｜{detail}") from e
 
 
 def download(url: str, dest: Path, token: str = "") -> Path:
@@ -316,10 +332,11 @@ def bootstrap(cfg: dict, state: dict) -> dict:
 
 
 # ---------------------------------------------------------------- sync
-def sync(cfg: dict, state: dict, token: str, dry_run: bool = False, force: bool = False) -> dict:
+def sync(cfg: dict, state: dict, token: str, dry_run: bool = False, force: bool = False) -> tuple[dict, bool, list[str]]:
     owner, repo = cfg["owner"], cfg["repo"]
     workdir = Path(tempfile.mkdtemp(prefix="ios-source-"))
     changed = False
+    errors: list[str] = []
 
     try:
         for app_cfg in cfg["apps"]:
@@ -339,7 +356,14 @@ def sync(cfg: dict, state: dict, token: str, dry_run: bool = False, force: bool 
                     if dry_run:
                         log(f"  * 种子包 {ipa.name} → v{meta['version']}（{meta['size']} B）{'[已记录]' if known else '[待发布]'}")
                         continue
-                    dl = publish_ipa(cfg, app_cfg, ipa, meta, token)
+                    dl = None
+                    try:
+                        dl = publish_ipa(cfg, app_cfg, ipa, meta, token)
+                    except Exception as e:
+                        msg = f"{app_cfg['name']} {ipa.name} 发布失败：{e}"
+                        log(f"  ! {msg}")
+                        errors.append(msg)
+                        continue
                     if known:
                         continue
                     st["versions"].append({
@@ -390,7 +414,16 @@ def sync(cfg: dict, state: dict, token: str, dry_run: bool = False, force: bool 
             if any(f"{v['version']}-{v.get('buildVersion','')}" == key for v in st["versions"]):
                 log(f"    版本未变（v{meta['version']}），仅更新游标")
             else:
-                dl = publish_ipa(cfg, app_cfg, tmp_ipa, meta, token)
+                try:
+                    dl = publish_ipa(cfg, app_cfg, tmp_ipa, meta, token)
+                except Exception as e:
+                    msg = f"{app_cfg['name']} {meta['version']} 发布失败：{e}"
+                    log(f"  ! {msg}")
+                    errors.append(msg)
+                    cursor.update({"asset_url": asset["browser_download_url"],
+                                   "asset_updated_at": asset.get("updated_at"),
+                                   "version": meta["version"]})
+                    continue
                 st["versions"].append({
                     "version": meta["version"],
                     "buildVersion": meta["buildVersion"],
@@ -408,7 +441,7 @@ def sync(cfg: dict, state: dict, token: str, dry_run: bool = False, force: bool 
             })
     finally:
         shutil.rmtree(workdir, ignore_errors=True)
-    return state, changed
+    return state, changed, errors
 
 
 def publish_ipa(cfg: dict, app_cfg: dict, ipa_path: Path, meta: dict, token: str) -> str:
@@ -422,7 +455,7 @@ def publish_ipa(cfg: dict, app_cfg: dict, ipa_path: Path, meta: dict, token: str
     rel = ensure_release(token, owner, repo, tag,
                          f"{app_cfg['name']} {meta['version']}",
                          f"自动发布自 {app_cfg.get('upstream', {}).get('repo') or '本地包'}")
-    for a in http_get_json(f"{GH_API}/repos/{owner}/{repo}/releases/{rel['id']}/assets", token).get("assets", []):
+    for a in list_assets(token, owner, repo, rel["id"]):
         if a.get("name") == name:
             log(f"    已存在同名资产 {name}，复用")
             return a["browser_download_url"]
@@ -472,6 +505,80 @@ def verify(cfg: dict, base_url: str = "", timeout: int = 30) -> int:
     return 0
 
 
+# ---------------------------------------------------------------- doctor
+def doctor(cfg: dict, timeout: int = 20) -> int:
+    """体检：把「仓库 → Release → 清单 → Pages → 线上地址」逐层查一遍。"""
+    owner, repo = cfg["owner"], cfg["repo"]
+    base = cfg["publicBaseUrl"].rstrip("/")
+    problems = []
+
+    log(f"仓库 {owner}/{repo}")
+    try:
+        info = http_get_json(f"{GH_API}/repos/{owner}/{repo}")
+        log(f"  ✓ 存在｜{'公开' if not info.get('private') else '私有（Pages 需公开）'}"
+            f"｜默认分支 {info.get('default_branch')}")
+        if info.get("private"):
+            problems.append("仓库是私有的：GitHub Free 下 Pages 不支持私有仓库；Release 资产也无法匿名下载")
+    except urllib.error.HTTPError as e:
+        problems.append(f"仓库不可访问：HTTP {e.code}")
+        log(f"  ✗ 不可访问 HTTP {e.code}")
+
+    log("\nRelease 与资产")
+    try:
+        releases = http_get_json(f"{GH_API}/repos/{owner}/{repo}/releases?per_page=50")
+        if not releases:
+            problems.append("还没有任何 Release")
+            log("  · 无 Release")
+        for r in releases:
+            assets = list_assets("", owner, repo, r["id"])
+            names = [a["name"] for a in assets]
+            mark = "✓" if names else "·"
+            log(f"  {mark} {r['tag_name']}：{names or '（无资产）'}")
+    except Exception as e:
+        problems.append(f"读取 Release 失败：{e}")
+        log(f"  ✗ {e}")
+
+    log("\n清单里的下载地址")
+    manifest_path = MANIFEST_PATH
+    if manifest_path.exists():
+        man = load_json(manifest_path)
+        for app in man.get("apps", []):
+            s, length = http_head(app["downloadURL"], timeout)
+            declared = app.get("size")
+            ok = s == 200 and (not declared or not length or length == declared)
+            log(f"  {'✓' if ok else '✗'} {app['name']} {app['version']}：HTTP {s}｜{length} B"
+                f"（清单声明 {declared} B）")
+            if not ok:
+                problems.append(f"{app['name']} 下载地址异常（HTTP {s}，实际 {length} B / 声明 {declared} B）")
+    else:
+        problems.append("本地没有 store/apps.json")
+        log("  ✗ 本地没有 store/apps.json")
+
+    log(f"\nPages 源地址 {base}/apps.json")
+    s, length = http_head(f"{base}/apps.json", timeout)
+    if s == 200:
+        log(f"  ✓ HTTP 200（{length} B）")
+    else:
+        problems.append(f"Pages 地址返回 HTTP {s}（未部署 / 地址不对）")
+        log(f"  ✗ HTTP {s}")
+
+    log("\n本地配置")
+    st = load_json(STATE_PATH, {})
+    for app in cfg["apps"]:
+        vs = st.get(app["id"], {}).get("versions", [])
+        log(f"  · {app['name']}：本地记录 {len(vs)} 个版本"
+            + (f"（最新 {vs[0]['version']}）" if vs else "（无）"))
+    log(f"  · publicBaseUrl：{base}")
+
+    if problems:
+        log(f"\n发现 {len(problems)} 个问题：")
+        for p in problems:
+            log(f"  - {p}")
+        return 1
+    log("\n体检通过 ✓")
+    return 0
+
+
 # ---------------------------------------------------------------- CLI
 def main() -> int:
     ap = argparse.ArgumentParser(description="自建 SideStore/LiveContainer 源维护工具")
@@ -493,6 +600,9 @@ def main() -> int:
 
     p = sub.add_parser("bootstrap", help="用本地 packages/ 生成初始清单（不联网）")
 
+    p = sub.add_parser("doctor", help="体检：仓库可见性 / Pages / Release 资产 / 清单链接")
+    p.add_argument("--timeout", type=int, default=20)
+
     args = ap.parse_args()
 
     cfg = load_json(CONFIG_PATH)
@@ -509,7 +619,7 @@ def main() -> int:
         if not dry and not token:
             log("！没有 GITHUB_TOKEN，无法上传 Release。请设置 GITHUB_TOKEN 环境变量。")
             return 2
-        new_state, changed = sync(cfg, state, token, dry_run=dry, force=args.force)
+        new_state, changed, errors = sync(cfg, state, token, dry_run=dry, force=args.force)
         if dry:
             log("\n（dry-run，未写入任何文件）")
             return 0
@@ -520,10 +630,18 @@ def main() -> int:
             log(f"已更新 {STATE_PATH.relative_to(BASE)} 与 {MANIFEST_PATH.relative_to(BASE)}")
         else:
             log("清单无变化")
+        if errors:
+            log(f"\n{len(errors)} 项失败：")
+            for e in errors:
+                log(f"  - {e}")
+            return 1
         return 0
 
     if args.cmd == "verify":
         return verify(cfg, args.base_url, args.timeout)
+
+    if args.cmd == "doctor":
+        return doctor(cfg, args.timeout)
 
     if args.cmd == "bootstrap":
         new_state = bootstrap(cfg, state)
