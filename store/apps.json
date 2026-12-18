@@ -1,0 +1,176 @@
+{
+  "name": "我的 iOS 源",
+  "identifier": "com.yyq.iossource",
+  "website": "https://github.com/Gathin23/ios-source",
+  "subtitle": "自建 SideStore / LiveContainer 应用源",
+  "description": "自维护的小型侧载源：LiveContainer、Wraithgram、Opaline、SwiftSSH。\n每日自动检查上游 Release，有新版自动发布并更新清单。",
+  "tintColor": "#0784FC",
+  "iconURL": "https://Gathin23.github.io/ios-source/icons/source-icon.png",
+  "headerURL": "https://Gathin23.github.io/ios-source/icons/banner.png",
+  "apps": [
+    {
+      "name": "LiveContainer + SideStore",
+      "bundleIdentifier": "com.kdt.livecontainer",
+      "developerName": "LiveContainer Team",
+      "subtitle": "在 iOS 上运行未上架的 App",
+      "localizedDescription": "LiveContainer + SideStore 合体版，内置 SideStore，可在容器内安装并运行未上架的 iOS 应用，支持 App Group 与 JIT-less。",
+      "iconURL": "https://Gathin23.github.io/ios-source/icons/livecontainer.png",
+      "tintColor": "#0784FC",
+      "category": "utilities",
+      "version": "3.8.15",
+      "versionDate": "2026-12-13T10:42:07Z",
+      "versionDescription": "LiveContainer + SideStore 合体版，内置 SideStore，可在容器内安装并运行未上架的 iOS 应用，支持 App Group 与 JIT-less。",
+      "downloadURL": "https://github.com/Gathin23/ios-source/releases/download/pkg-livecontainer-3.8.15-3.8.15/LiveContainerSideStore-3.8.15.ipa",
+      "size": 22028267,
+      "versions": [
+        {
+          "version": "3.8.15",
+          "buildVersion": "3.8.15",
+          "date": "2026-12-13T10:42:07Z",
+          "size": 22028267,
+          "minOSVersion": "15.0",
+          "downloadURL": "https://github.com/Gathin23/ios-source/releases/download/pkg-livecontainer-3.8.15-3.8.15/LiveContainerSideStore-3.8.15.ipa",
+          "localizedDescription": "LiveContainer + SideStore 合体版，内置 SideStore，可在容器内安装并运行未上架的 iOS 应用，支持 App Group 与 JIT-less。"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "application-identifier",
+          "com.apple.security.application-groups",
+          "get-task-allow",
+          "keychain-access-groups",
+          "com.apple.developer.kernel.extended-virtual-addressing",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "com.apple.developer.healthkit.background-delivery",
+          "com.apple.developer.healthkit",
+          "com.apple.developer.healthkit.access"
+        ]
+      }
+    },
+    {
+      "name": "Opaline",
+      "bundleIdentifier": "com.verback.YTLite",
+      "developerName": "verback",
+      "subtitle": "轻量、注重隐私的 YouTube 客户端",
+      "localizedDescription": "Opaline 是一款完全用 Swift 编写的轻量 YouTube 客户端，强调隐私与简洁体验，支持后台播放与离线缓存。",
+      "iconURL": "https://Gathin23.github.io/ios-source/icons/opaline.png",
+      "tintColor": "#E0454F",
+      "category": "entertainment",
+      "version": "1.12.0",
+      "versionDate": "2026-12-16T11:58:44Z",
+      "versionDescription": "Opaline 是一款完全用 Swift 编写的轻量 YouTube 客户端，强调隐私与简洁体验，支持后台播放与离线缓存。",
+      "downloadURL": "https://github.com/Gathin23/ios-source/releases/download/pkg-opaline-1.12.0-600/Opaline-1.12.0.ipa",
+      "size": 6685919,
+      "versions": [
+        {
+          "version": "1.12.0",
+          "buildVersion": "600",
+          "date": "2026-12-16T11:58:44Z",
+          "size": 6685919,
+          "minOSVersion": "12.0",
+          "downloadURL": "https://github.com/Gathin23/ios-source/releases/download/pkg-opaline-1.12.0-600/Opaline-1.12.0.ipa",
+          "localizedDescription": "Opaline 是一款完全用 Swift 编写的轻量 YouTube 客户端，强调隐私与简洁体验，支持后台播放与离线缓存。"
+        }
+      ]
+    },
+    {
+      "name": "Wraithgram",
+      "bundleIdentifier": "com.yyq.wraithgram",
+      "developerName": "Wraithgram",
+      "subtitle": "Telegram iOS 分支，含 App Group 支持",
+      "localizedDescription": "Wraithgram 是 Telegram-iOS 的分支版本，构建时启用了 App Group（group.com.yyq.wraithgram），便于在 LiveContainer 内与主应用共享数据。",
+      "iconURL": "https://Gathin23.github.io/ios-source/icons/wraithgram.png",
+      "tintColor": "#2AABEE",
+      "category": "social-networking",
+      "version": "13.1.2",
+      "versionDate": "2026-12-06T01:29:02Z",
+      "versionDescription": "Wraithgram 是 Telegram-iOS 的分支版本，构建时启用了 App Group（group.com.yyq.wraithgram），便于在 LiveContainer 内与主应用共享数据。",
+      "downloadURL": "https://github.com/Gathin23/ios-source/releases/download/pkg-wraithgram-13.1.2-1/Wraithgram-13.1.2.ipa",
+      "size": 77371484,
+      "versions": [
+        {
+          "version": "13.1.2",
+          "buildVersion": "1",
+          "date": "2026-12-06T01:29:02Z",
+          "size": 77371484,
+          "minOSVersion": "15.0",
+          "downloadURL": "https://github.com/Gathin23/ios-source/releases/download/pkg-wraithgram-13.1.2-1/Wraithgram-13.1.2.ipa",
+          "localizedDescription": "Wraithgram 是 Telegram-iOS 的分支版本，构建时启用了 App Group（group.com.yyq.wraithgram），便于在 LiveContainer 内与主应用共享数据。"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "application-identifier",
+          "com.apple.developer.usernotifications.communication",
+          "com.apple.security.application-groups",
+          "get-task-allow",
+          "aps-environment"
+        ]
+      }
+    },
+    {
+      "name": "SwiftSSH",
+      "bundleIdentifier": "com.example.swiftssh",
+      "developerName": "SwiftSSH",
+      "subtitle": "iOS 原生 SSH 终端客户端",
+      "localizedDescription": "SwiftSSH 是一款 Swift 编写的 iOS SSH 终端客户端，支持多主机、密钥认证与 SFTP 文件浏览。",
+      "iconURL": "https://Gathin23.github.io/ios-source/icons/swiftssh.png",
+      "tintColor": "#3A6FF7",
+      "category": "utilities",
+      "version": "0.2.0",
+      "versionDate": "2026-12-05T22:11:20Z",
+      "versionDescription": "SwiftSSH 是一款 Swift 编写的 iOS SSH 终端客户端，支持多主机、密钥认证与 SFTP 文件浏览。",
+      "downloadURL": "https://github.com/Gathin23/ios-source/releases/download/pkg-swiftssh-0.2.0-2/SwiftSSH-0.2.0.ipa",
+      "size": 4024603,
+      "versions": [
+        {
+          "version": "0.2.0",
+          "buildVersion": "2",
+          "date": "2026-12-05T22:11:20Z",
+          "size": 4024603,
+          "minOSVersion": "18.0",
+          "downloadURL": "https://github.com/Gathin23/ios-source/releases/download/pkg-swiftssh-0.2.0-2/SwiftSSH-0.2.0.ipa",
+          "localizedDescription": "SwiftSSH 是一款 Swift 编写的 iOS SSH 终端客户端，支持多主机、密钥认证与 SFTP 文件浏览。"
+        }
+      ]
+    }
+  ],
+  "news": [
+    {
+      "appID": "com.verback.YTLite",
+      "caption": "Opaline 1.12.0 已发布",
+      "date": "2026-12-16T11:58:44Z",
+      "identifier": "opaline-1.12.0",
+      "tintColor": "#E0454F",
+      "title": "Opaline 1.12.0",
+      "url": "https://github.com/Gathin23/ios-source/releases/download/pkg-opaline-1.12.0-600/Opaline-1.12.0.ipa"
+    },
+    {
+      "appID": "com.kdt.livecontainer",
+      "caption": "LiveContainer + SideStore 3.8.15 已发布",
+      "date": "2026-12-13T10:42:07Z",
+      "identifier": "livecontainer-3.8.15",
+      "tintColor": "#0784FC",
+      "title": "LiveContainer + SideStore 3.8.15",
+      "url": "https://github.com/Gathin23/ios-source/releases/download/pkg-livecontainer-3.8.15-3.8.15/LiveContainerSideStore-3.8.15.ipa"
+    },
+    {
+      "appID": "com.yyq.wraithgram",
+      "caption": "Wraithgram 13.1.2 已发布",
+      "date": "2026-12-06T01:29:02Z",
+      "identifier": "wraithgram-13.1.2",
+      "tintColor": "#2AABEE",
+      "title": "Wraithgram 13.1.2",
+      "url": "https://github.com/Gathin23/ios-source/releases/download/pkg-wraithgram-13.1.2-1/Wraithgram-13.1.2.ipa"
+    },
+    {
+      "appID": "com.example.swiftssh",
+      "caption": "SwiftSSH 0.2.0 已发布",
+      "date": "2026-12-05T22:11:20Z",
+      "identifier": "swiftssh-0.2.0",
+      "tintColor": "#3A6FF7",
+      "title": "SwiftSSH 0.2.0",
+      "url": "https://github.com/Gathin23/ios-source/releases/download/pkg-swiftssh-0.2.0-2/SwiftSSH-0.2.0.ipa"
+    }
+  ]
+}
