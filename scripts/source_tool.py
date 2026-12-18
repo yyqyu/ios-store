@@ -87,7 +87,11 @@ def http_get_json(url: str, token: str = "") -> dict:
 
 
 def http_head(url: str, timeout: int = 30) -> tuple[int, int]:
-    """返回 (status, content-length)；用 GET Range 拿长度，避免 HEAD 被 CDN 拒绝。"""
+    """返回 (status, 文件总字节数)。
+
+    用 Range 请求探测，避免 HEAD 被 CDN 拒绝；服务器正确处理 Range 时会返回 206 +
+    Content-Range（里面带文件总大小），属正常响应，不能当成错误。
+    """
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Range": "bytes=0-0"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -97,6 +101,11 @@ def http_head(url: str, timeout: int = 30) -> tuple[int, int]:
             return resp.status, int(resp.headers.get("Content-Length", 0) or 0)
     except urllib.error.HTTPError as e:
         return e.code, 0
+
+
+def http_ok(status: int) -> bool:
+    """探测请求的成功状态：200（整体）与 206（Range 命中）都算通过。"""
+    return status in (200, 206)
 
 
 # ---------------------------------------------------------------- IPA 元数据
@@ -471,21 +480,21 @@ def verify(cfg: dict, base_url: str = "", timeout: int = 30) -> int:
     problems = []
     log(f"校验 {base}/apps.json")
     status, length = http_head(f"{base}/apps.json", timeout)
-    if status != 200:
+    if not http_ok(status):
         problems.append(f"apps.json HTTP {status}")
     else:
-        log(f"  ✓ apps.json HTTP 200（{length} B）")
+        log(f"  ✓ apps.json HTTP {status}（{length} B）")
     for icon in ["source-icon.png", "banner.png"] + [a["icon"] for a in cfg["apps"]]:
         s, _ = http_head(f"{base}/icons/{icon}", timeout)
-        if s != 200:
+        if not http_ok(s):
             problems.append(f"图标 {icon} HTTP {s}")
         else:
-            log(f"  ✓ icons/{icon} HTTP 200")
+            log(f"  ✓ icons/{icon} HTTP {s}")
 
     manifest = http_get_json(f"{base}/apps.json")
     for app in manifest.get("apps", []):
         s, length = http_head(app["downloadURL"], timeout)
-        if s != 200:
+        if not http_ok(s):
             problems.append(f"{app['bundleIdentifier']} 下载地址 HTTP {s}")
             log(f"  ✗ {app['name']} {app['version']} 下载 HTTP {s}")
             continue
@@ -494,7 +503,7 @@ def verify(cfg: dict, base_url: str = "", timeout: int = 30) -> int:
             problems.append(f"{app['bundleIdentifier']} 体积不符：清单 {declared} / 实际 {length}")
             log(f"  ✗ {app['name']} 体积不符 {declared} vs {length}")
         else:
-            log(f"  ✓ {app['name']} {app['version']} 下载 HTTP 200（{length} B）")
+            log(f"  ✓ {app['name']} {app['version']} 下载 HTTP {s}（{length} B）")
 
     if problems:
         log("\n发现问题：")
@@ -545,7 +554,7 @@ def doctor(cfg: dict, timeout: int = 20) -> int:
         for app in man.get("apps", []):
             s, length = http_head(app["downloadURL"], timeout)
             declared = app.get("size")
-            ok = s == 200 and (not declared or not length or length == declared)
+            ok = http_ok(s) and (not declared or not length or length == declared)
             log(f"  {'✓' if ok else '✗'} {app['name']} {app['version']}：HTTP {s}｜{length} B"
                 f"（清单声明 {declared} B）")
             if not ok:
@@ -556,8 +565,8 @@ def doctor(cfg: dict, timeout: int = 20) -> int:
 
     log(f"\nPages 源地址 {base}/apps.json")
     s, length = http_head(f"{base}/apps.json", timeout)
-    if s == 200:
-        log(f"  ✓ HTTP 200（{length} B）")
+    if http_ok(s):
+        log(f"  ✓ HTTP {s}（{length} B）")
     else:
         problems.append(f"Pages 地址返回 HTTP {s}（未部署 / 地址不对）")
         log(f"  ✗ HTTP {s}")
