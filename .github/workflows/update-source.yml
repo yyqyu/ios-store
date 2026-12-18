@@ -28,6 +28,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: 检出代码
         uses: actions/checkout@v4
@@ -38,6 +39,8 @@ jobs:
           python-version: "3.12"
 
       - name: 同步上游版本并更新清单
+        id: sync
+        continue-on-error: true     # 失败也要继续部署，最后再把运行标记为红
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -64,8 +67,15 @@ jobs:
         with:
           path: store
 
+      - name: 同步有错误则标记失败
+        if: steps.sync.outcome == 'failure'
+        run: |
+          echo "::error::同步上游时出错（详见上方日志），本次运行标记为失败"
+          exit 1
+
   deploy:
     needs: update
+    if: always()
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -81,6 +91,7 @@ jobs:
 
   verify:
     needs: deploy
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - name: 检出代码
@@ -91,3 +102,5 @@ jobs:
           python-version: "3.12"
       - name: 校验线上清单与下载地址
         run: python3 scripts/source_tool.py verify --timeout 30
+      - name: 全链路体检
+        run: python3 scripts/source_tool.py doctor --timeout 20
