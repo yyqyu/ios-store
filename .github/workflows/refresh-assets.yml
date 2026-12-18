@@ -1,0 +1,38 @@
+name: 重生成图标素材
+
+# 手动触发：从 packages/ 里的 IPA 重新抽取图标并生成源图标、横幅
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  assets:
+    runs-on: macos-latest   # 需要 macOS 的 sips 处理 CgBI 编码的 PNG
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 准备 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装 Pillow
+        run: python3 -m pip install --quiet Pillow
+
+      - name: 生成素材
+        run: python3 scripts/make_assets.py
+
+      - name: 提交变更
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add store/icons
+          if git diff --staged --quiet; then
+            echo "图标无变化"
+          else
+            git commit -m "chore(assets): 重新生成图标素材"
+            git push
+          fi

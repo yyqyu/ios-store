@@ -1,0 +1,93 @@
+name: 更新源
+
+# 每天 12:23（北京时间）检查一次上游；也可手动触发
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "强制重新检查上游（忽略版本游标缓存）"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - "config/sources.json"
+      - "scripts/source_tool.py"
+
+permissions:
+  contents: write   # 创建 Release / 上传 IPA / 提交清单
+  pages: write      # 部署 Pages
+  id-token: write   # Pages 部署令牌
+
+concurrency:
+  group: source-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 准备 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 同步上游版本并更新清单
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ inputs.force }}" = "true" ]; then
+            python3 scripts/source_tool.py sync --force
+          else
+            python3 scripts/source_tool.py sync
+          fi
+
+      - name: 提交清单变更
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add store/apps.json config/state.json
+          if git diff --staged --quiet; then
+            echo "清单无变更，跳过提交"
+          else
+            git commit -m "chore(source): 更新应用清单 $(date -u +%FT%TZ)"
+            git push
+          fi
+
+      - name: 上传 Pages 制品
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: store
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 配置 Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: 部署站点
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  verify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+      - name: 准备 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 校验线上清单与下载地址
+        run: python3 scripts/source_tool.py verify --timeout 30
