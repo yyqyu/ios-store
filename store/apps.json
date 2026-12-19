@@ -17,12 +17,21 @@
       "iconURL": "https://yyqyu.github.io/ios-store/icons/livecontainer.png",
       "tintColor": "#0784FC",
       "category": "utilities",
-      "version": "3.8.15",
-      "versionDate": "2026-12-13T10:42:07Z",
+      "version": "3.8.16",
+      "versionDate": "2026-12-19T10:13:19Z",
       "versionDescription": "LiveContainer + SideStore 合体版，内置 SideStore，可在容器内安装并运行未上架的 iOS 应用，支持 App Group 与 JIT-less。",
-      "downloadURL": "https://github.com/yyqyu/ios-store/releases/download/pkg-livecontainer-3.8.15-3.8.15/LiveContainerSideStore-3.8.15.ipa",
-      "size": 22028267,
+      "downloadURL": "https://github.com/yyqyu/ios-store/releases/download/pkg-livecontainer-3.8.16-3.8.16/LiveContainerSideStore-3.8.16.ipa",
+      "size": 22029601,
       "versions": [
+        {
+          "version": "3.8.16",
+          "buildVersion": "3.8.16",
+          "date": "2026-12-19T10:13:19Z",
+          "size": 22029601,
+          "minOSVersion": "15.0",
+          "downloadURL": "https://github.com/yyqyu/ios-store/releases/download/pkg-livecontainer-3.8.16-3.8.16/LiveContainerSideStore-3.8.16.ipa",
+          "localizedDescription": "LiveContainer + SideStore 合体版，内置 SideStore，可在容器内安装并运行未上架的 iOS 应用，支持 App Group 与 JIT-less。"
+        },
         {
           "version": "3.8.15",
           "buildVersion": "3.8.15",
@@ -146,6 +155,15 @@
   ],
   "news": [
     {
+      "appID": "com.kdt.livecontainer",
+      "caption": "LiveContainer + SideStore 3.8.16 已发布",
+      "date": "2026-12-19T10:13:19Z",
+      "identifier": "livecontainer-3.8.16",
+      "tintColor": "#0784FC",
+      "title": "LiveContainer + SideStore 3.8.16",
+      "url": "https://github.com/yyqyu/ios-store/releases/download/pkg-livecontainer-3.8.16-3.8.16/LiveContainerSideStore-3.8.16.ipa"
+    },
+    {
       "appID": "com.verback.YTLite",
       "caption": "Opaline 1.13.0 已发布",
       "date": "2026-12-18T08:47:47Z",
@@ -153,15 +171,6 @@
       "tintColor": "#E0454F",
       "title": "Opaline 1.13.0",
       "url": "https://github.com/yyqyu/ios-store/releases/download/pkg-opaline-1.13.0-639/Opaline-1.13.0.ipa"
-    },
-    {
-      "appID": "com.kdt.livecontainer",
-      "caption": "LiveContainer + SideStore 3.8.15 已发布",
-      "date": "2026-12-13T10:42:07Z",
-      "identifier": "livecontainer-3.8.15",
-      "tintColor": "#0784FC",
-      "title": "LiveContainer + SideStore 3.8.15",
-      "url": "https://github.com/yyqyu/ios-store/releases/download/pkg-livecontainer-3.8.15-3.8.15/LiveContainerSideStore-3.8.15.ipa"
     },
     {
       "appID": "com.yyq.wraithgram",
