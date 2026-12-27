@@ -17,12 +17,21 @@
       "iconURL": "https://yyqyu.github.io/ios-store/icons/livecontainer.png",
       "tintColor": "#0784FC",
       "category": "utilities",
-      "version": "3.8.16",
-      "versionDate": "2026-12-19T10:13:19Z",
+      "version": "3.8.17",
+      "versionDate": "2026-12-27T11:19:06Z",
       "versionDescription": "LiveContainer + SideStore 合体版，内置 SideStore，可在容器内安装并运行未上架的 iOS 应用，支持 App Group 与 JIT-less。",
-      "downloadURL": "https://github.com/yyqyu/ios-store/releases/download/pkg-livecontainer-3.8.16-3.8.16/LiveContainerSideStore-3.8.16.ipa",
-      "size": 22029601,
+      "downloadURL": "https://github.com/yyqyu/ios-store/releases/download/pkg-livecontainer-3.8.17-3.8.17/LiveContainerSideStore-3.8.17.ipa",
+      "size": 22038697,
       "versions": [
+        {
+          "version": "3.8.17",
+          "buildVersion": "3.8.17",
+          "date": "2026-12-27T11:19:06Z",
+          "size": 22038697,
+          "minOSVersion": "15.0",
+          "downloadURL": "https://github.com/yyqyu/ios-store/releases/download/pkg-livecontainer-3.8.17-3.8.17/LiveContainerSideStore-3.8.17.ipa",
+          "localizedDescription": "LiveContainer + SideStore 合体版，内置 SideStore，可在容器内安装并运行未上架的 iOS 应用，支持 App Group 与 JIT-less。"
+        },
         {
           "version": "3.8.16",
           "buildVersion": "3.8.16",
@@ -156,12 +165,12 @@
   "news": [
     {
       "appID": "com.kdt.livecontainer",
-      "caption": "LiveContainer + SideStore 3.8.16 已发布",
-      "date": "2026-12-19T10:13:19Z",
-      "identifier": "livecontainer-3.8.16",
+      "caption": "LiveContainer + SideStore 3.8.17 已发布",
+      "date": "2026-12-27T11:19:06Z",
+      "identifier": "livecontainer-3.8.17",
       "tintColor": "#0784FC",
-      "title": "LiveContainer + SideStore 3.8.16",
-      "url": "https://github.com/yyqyu/ios-store/releases/download/pkg-livecontainer-3.8.16-3.8.16/LiveContainerSideStore-3.8.16.ipa"
+      "title": "LiveContainer + SideStore 3.8.17",
+      "url": "https://github.com/yyqyu/ios-store/releases/download/pkg-livecontainer-3.8.17-3.8.17/LiveContainerSideStore-3.8.17.ipa"
     },
     {
       "appID": "com.verback.YTLite",

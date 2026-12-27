@@ -19,12 +19,21 @@
         "minOSVersion": "15.0",
         "downloadURL": "https://github.com/yyqyu/ios-store/releases/download/pkg-livecontainer-3.8.16-3.8.16/LiveContainerSideStore-3.8.16.ipa",
         "localizedDescription": "LiveContainer + SideStore 合体版，内置 SideStore，可在容器内安装并运行未上架的 iOS 应用，支持 App Group 与 JIT-less。"
+      },
+      {
+        "version": "3.8.17",
+        "buildVersion": "3.8.17",
+        "date": "2026-12-27T11:19:06Z",
+        "size": 22038697,
+        "minOSVersion": "15.0",
+        "downloadURL": "https://github.com/yyqyu/ios-store/releases/download/pkg-livecontainer-3.8.17-3.8.17/LiveContainerSideStore-3.8.17.ipa",
+        "localizedDescription": "LiveContainer + SideStore 合体版，内置 SideStore，可在容器内安装并运行未上架的 iOS 应用，支持 App Group 与 JIT-less。"
       }
     ],
     "upstream": {
       "asset_url": "https://github.com/LiveContainer/LiveContainer/releases/download/nightly/LiveContainer%2BSideStore.ipa",
-      "asset_updated_at": "2026-12-18T16:08:59Z",
-      "version": "3.8.16"
+      "asset_updated_at": "2026-12-27T09:32:00Z",
+      "version": "3.8.17"
     }
   },
   "opaline": {
